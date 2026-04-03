@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Member Detail</h2>
+
+<p><strong>Member ID:</strong> {{ member.member_id }}</p>
+<p><strong>Name:</strong> {{ member.user.get_full_name }}</p>
+<p><strong>Phone:</strong> {{ member.phone }}</p>
+<p><strong>Address:</strong> {{ member.address }}</p>
+<p><strong>Status:</strong> {{ member.status }}</p>
+
+<a href="{% url 'member_update' member.pk %}">Edit</a> |
+<a href="{% url 'member_delete' member.pk %}">Delete</a> |
+<a href="{% url 'member_list' %}">Back to List</a>
+
+{% endblock %}

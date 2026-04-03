@@ -1,0 +1,38 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<h2>Borrow Record Details</h2>
+
+<table style="width: 100%; margin-top: 20px;">
+    <tr>
+        <td style="font-weight: bold; width: 200px;">Book:</td>
+        <td>{{ record.book.title }} by {{ record.book.author }}</td>
+    </tr>
+    <tr style="background: #f4f4f4;">
+        <td style="font-weight: bold;">Member:</td>
+        <td>{{ record.member.member_id }} - {{ record.member.user.get_full_name }}</td>
+    </tr>
+    <tr>
+        <td style="font-weight: bold;">Borrow Date:</td>
+        <td>{{ record.borrow_date }}</td>
+    </tr>
+    <tr style="background: #f4f4f4;">
+        <td style="font-weight: bold;">Due Date:</td>
+        <td>{{ record.due_date }}</td>
+    </tr>
+    <tr>
+        <td style="font-weight: bold;">Return Date:</td>
+        <td>{{ record.return_date|default:"Not Returned Yet" }}</td>
+    </tr>
+    <tr style="background: #f4f4f4;">
+        <td style="font-weight: bold;">Notes:</td>
+        <td>{{ record.notes|default:"None" }}</td>
+    </tr>
+</table>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'borrow_list' %}" style="color: #3498db;">
+        ← Back to Borrow List
+    </a>
+</div>
+{% endblock %}

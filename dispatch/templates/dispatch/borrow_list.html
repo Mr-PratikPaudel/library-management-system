@@ -1,0 +1,106 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+    <h2>Borrow Management</h2>
+    <a href="{% url 'borrow_book' %}" 
+       style="padding: 10px 20px; background: #3498db; color: white; 
+              text-decoration: none; border-radius: 4px;">
+        Issue Book
+    </a>
+</div>
+
+<!-- ACTIVE BORROWS -->
+<h3>Active Borrows</h3>
+
+{% if active_borrows %}
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+    <thead style="background: #34495e; color: white;">
+        <tr>
+            <th style="padding: 12px;">Book</th>
+            <th style="padding: 12px;">Member</th>
+            <th style="padding: 12px;">Borrow Date</th>
+            <th style="padding: 12px;">Due Date</th>
+            <th style="padding: 12px;">Status</th>
+            <th style="padding: 12px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in active_borrows %}
+        <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 12px;">
+                {{ record.book.title }} <br>
+                <small>by {{ record.book.author }}</small>
+            </td>
+            <td style="padding: 12px;">
+                {{ record.member.member_id }} <br>
+                <small>{{ record.member.user.get_full_name }}</small>
+            </td>
+            <td style="padding: 12px;">{{ record.borrow_date }}</td>
+            <td style="padding: 12px;">{{ record.due_date }}</td>
+            <td style="padding: 12px;">
+                {% if record.due_date < today %}
+                    <span style="color: red; font-weight: bold;">Overdue</span>
+                {% else %}
+                    <span style="color: orange;">Borrowed</span>
+                {% endif %}
+            </td>
+            <td style="padding: 12px;">
+                <a href="{% url 'borrow_detail' record.pk %}" 
+                   style="color: #3498db; margin-right: 10px;">View</a>
+                <a href="{% url 'return_book' record.pk %}" 
+                   style="color: #27ae60;">Return</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No active borrow records.</p>
+{% endif %}
+
+
+<!-- BORROW HISTORY -->
+<h3>Borrow History</h3>
+
+{% if returned_borrows %}
+<table style="width: 100%; border-collapse: collapse;">
+    <thead style="background: #2c3e50; color: white;">
+        <tr>
+            <th style="padding: 12px;">Book</th>
+            <th style="padding: 12px;">Member</th>
+            <th style="padding: 12px;">Borrow Date</th>
+            <th style="padding: 12px;">Return Date</th>
+            <th style="padding: 12px;">Status</th>
+            <th style="padding: 12px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in returned_borrows %}
+        <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 12px;">
+                {{ record.book.title }} <br>
+                <small>by {{ record.book.author }}</small>
+            </td>
+            <td style="padding: 12px;">
+                {{ record.member.member_id }} <br>
+                <small>{{ record.member.user.get_full_name }}</small>
+            </td>
+            <td style="padding: 12px;">{{ record.borrow_date }}</td>
+            <td style="padding: 12px;">{{ record.return_date }}</td>
+            <td style="padding: 12px;">
+                <span style="color: green;">Returned</span>
+            </td>
+            <td style="padding: 12px;">
+                <a href="{% url 'borrow_detail' record.pk %}" 
+                   style="color: #3498db;">View</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No returned records yet.</p>
+{% endif %}
+
+{% endblock %}

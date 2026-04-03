@@ -1,0 +1,38 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<h2>Return Book</h2>
+
+<div style="margin-bottom: 20px;">
+    <strong>Book:</strong> {{ borrow_record.book.title }} <br>
+    <strong>Member:</strong> {{ borrow_record.member.member_id }} <br>
+    <strong>Borrow Date:</strong> {{ borrow_record.borrow_date }} <br>
+    <strong>Due Date:</strong> {{ borrow_record.due_date }}
+</div>
+
+<form method="post" style="max-width: 600px;">
+    {% csrf_token %}
+
+    <div style="margin-bottom: 15px;">
+        <label style="font-weight: bold;">Return Date:</label>
+        {{ form.return_date }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label style="font-weight: bold;">Notes:</label>
+        {{ form.notes }}
+    </div>
+
+    <button type="submit" 
+            style="padding: 10px 20px; background: #27ae60; color: white; 
+                   border: none; border-radius: 4px;">
+        Confirm Return
+    </button>
+
+    <a href="{% url 'borrow_list' %}" 
+       style="padding: 10px 20px; background: #95a5a6; color: white; 
+              text-decoration: none; border-radius: 4px; margin-left: 10px;">
+        Cancel
+    </a>
+</form>
+{% endblock %}
